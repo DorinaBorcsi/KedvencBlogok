@@ -1,0 +1,9 @@
+title: "Kedvenc blogok"
+description: "Gyakorlatias írások otthonról, egészségről, pénzről és szabadidőről."
+url: "https://dorinaborcsi.github.io"
+baseurl: "/KedvencBlogok"
+accent: "#1f6f5c"
+lang: hu
+timezone: Europe/Budapest
+future: true
+excerpt_separator: ""

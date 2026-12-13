@@ -1,0 +1,20 @@
+---
+layout: default
+---
+<h1 class="list-title">Cikkek</h1>
+{% if site.posts.size == 0 %}<p>Hamarosan érkeznek az első cikkek.</p>{% endif %}
+{% for post in site.posts limit: 15 %}
+<article class="teaser">
+  <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+  <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d." }}</time>
+  <p>{{ post.description | escape }}</p>
+</article>
+{% endfor %}
+{% if site.posts.size > 15 %}
+<h2 class="list-title">Korábbi cikkek</h2>
+<ul class="older">
+{% for post in site.posts offset: 15 %}
+  <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a> <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d." }}</time></li>
+{% endfor %}
+</ul>
+{% endif %}

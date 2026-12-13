@@ -1,0 +1,58 @@
+:root {
+  --bg: #fdfdfb;
+  --text: #23262a;
+  --muted: #666c73;
+  --line: #e2e3df;
+  --link: var(--accent);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17191c;
+    --text: #e4e5e3;
+    --muted: #a0a6ad;
+    --line: #33373c;
+    --link: color-mix(in srgb, var(--accent) 45%, white);
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  max-width: 44rem;
+  padding: 0 1.25rem;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.0625rem/1.7 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow-wrap: break-word;
+}
+a { color: var(--link); text-underline-offset: .18em; }
+h1, h2, h3 { line-height: 1.25; text-wrap: balance; }
+time { color: var(--muted); font-size: .9rem; }
+
+.site-head { padding: 2rem 0 1.25rem; border-bottom: 3px solid var(--accent); margin-bottom: 2rem; }
+.site-name { font-size: 1.35rem; font-weight: 700; color: var(--text); text-decoration: none; }
+.site-head p { margin: .15rem 0 0; color: var(--muted); font-size: .95rem; }
+
+.list-title { font-size: 1.1rem; color: var(--muted); font-weight: 600; margin: 0 0 1rem; }
+.teaser { padding: 0 0 1.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.teaser h2 { margin: 0 0 .2rem; font-size: 1.35rem; }
+.teaser h2 a { color: var(--text); text-decoration: none; }
+.teaser h2 a:hover { color: var(--link); text-decoration: underline; }
+.teaser p { margin: .5rem 0 0; }
+.older { padding-left: 1.2rem; }
+.older li { margin-bottom: .4rem; }
+
+.post h1 { margin: 0 0 .4rem; font-size: clamp(1.6rem, 5vw, 2.1rem); }
+.post-body { margin-top: 1.5rem; }
+.post-body h2 { margin: 2.2rem 0 .6rem; font-size: 1.4rem; }
+.post-body h3 { margin: 1.8rem 0 .5rem; font-size: 1.15rem; }
+.post-body li { margin-bottom: .35rem; }
+.post-body img { max-width: 100%; height: auto; }
+.post-body table { display: block; overflow-x: auto; border-collapse: collapse; }
+.post-body th, .post-body td { border: 1px solid var(--line); padding: .4rem .6rem; text-align: left; }
+.post-body blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 3px solid var(--accent); color: var(--muted); }
+
+.more { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.more h2 { font-size: 1.1rem; }
+.more ul { padding-left: 1.2rem; }
+
+.site-foot { display: flex; gap: 1.25rem; margin-top: 3rem; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--line); font-size: .95rem; }

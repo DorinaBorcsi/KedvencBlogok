@@ -1,0 +1,20 @@
+---
+layout: default
+---
+<article class="post">
+  <h1>{{ page.title | escape }}</h1>
+  <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d." }}</time>
+  <div class="post-body">
+{{ content }}
+  </div>
+</article>
+{% if site.posts.size > 1 %}
+<nav class="more">
+  <h2>További cikkek</h2>
+  <ul>
+{% assign shown = 0 %}{% for post in site.posts %}{% if post.url != page.url and shown < 5 %}{% assign shown = shown | plus: 1 %}
+    <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+{% endif %}{% endfor %}
+  </ul>
+</nav>
+{% endif %}
